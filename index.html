@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Haytoom | احجز مكالمتك المجانية</title>
+    <title>Haytoom | مكالمة مجانية — بدون التزام</title>
 
     <!-- Google Fonts & Lucide Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -14,11 +14,13 @@
         :root {
             --bg: #0A0A0A;
             --card: #141414;
+            --card-hover: #1A1A1A;
             --border: rgba(255, 255, 255, 0.08);
             --text: #F0F0F0;
             --text-secondary: #9A9AAB;
             --text-muted: #6B6B7A;
             --accent: #2B6ED9;
+            --accent-hover: #1D5BC9;
             --whatsapp: #25D366;
             --urgent: #EF4444;
             --success: #4ADE80;
@@ -30,31 +32,35 @@
             font-family: 'Inter', 'Cairo', sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.6;
+            line-height: 1.7;
             padding: 20px 16px;
             min-height: 100vh;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
         }
 
-        .container { max-width: 600px; width: 100%; }
-        
-        .header { text-align: center; margin-bottom: 24px; position: relative; }
+        .container { max-width: 620px; width: 100%; padding: 20px 0; }
+
+        /* ============ HEADER ============ */
+        .header {
+            text-align: center;
+            margin-bottom: 36px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
         .logo {
             font-family: 'Cairo', sans-serif;
-            font-size: 2.2rem;
+            font-size: 2rem;
             font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
         }
-        .logo i { color: var(--accent); font-size: 2rem; }
+        .logo i { color: var(--accent); font-size: 1.8rem; }
         .logo span { color: var(--text); }
-        .header p { color: var(--text-secondary); font-size: 0.95rem; margin-top: 6px; font-weight: 600; }
 
-        /* زر تحويل اللغة */
         .lang-switcher {
             display: flex; align-items: center; justify-content: center;
             gap: 8px; margin-top: 14px;
@@ -62,111 +68,184 @@
         .lang-switcher .lang-btn {
             background: transparent; border: 1px solid var(--border);
             color: var(--text-muted); padding: 6px 18px; border-radius: 20px;
-            font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: var(--transition);
+            font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: var(--transition);
+            font-family: inherit;
         }
         .lang-switcher .lang-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
 
-        /* قسم "لمن هذا؟" */
-        .target-section { margin-bottom: 32px; }
-        .section-title { font-family: 'Cairo', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; text-align: center; color: var(--text); }
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-        .t-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px 12px;
+        /* ============ HERO ============ */
+        .hero {
             text-align: center;
-            transition: var(--transition);
+            margin-bottom: 48px;
+            padding: 20px 0;
         }
-        .t-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-        .t-card i { color: var(--urgent); font-size: 1.5rem; margin-bottom: 8px; display: block; margin-left: auto; margin-right: auto; }
-        .t-card:nth-child(3) i { color: var(--accent); }
-        .t-card p { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); line-height: 1.4; }
-
-        /* قسم ماذا يحدث أثناء المكالمة؟ */
-        .benefits-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            margin-bottom: 32px;
-        }
-        .benefits-title {
+        .hero h1 {
             font-family: 'Cairo', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
+            font-size: 1.9rem;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 20px;
             color: var(--text);
-            margin-bottom: 14px;
-            display: flex;
+        }
+        .hero h1 .accent { color: var(--accent); }
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            max-width: 480px;
+            margin: 0 auto 24px;
+        }
+        .hero .cta-badge {
+            display: inline-flex;
             align-items: center;
             gap: 8px;
-        }
-        .benefits-title i { color: var(--accent); }
-        .benefits-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-        .benefits-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
+            background: rgba(43, 110, 217, 0.12);
+            border: 1px solid rgba(43, 110, 217, 0.3);
+            color: #60A5FA;
             font-size: 0.9rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 30px;
         }
-        .benefits-list li i {
-            color: var(--success);
-            font-size: 1.1rem;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
+        .hero .cta-badge i { font-size: 1rem; }
 
-        /* قسم هل هذه الجلسة مناسبة لك؟ */
-        .fit-box {
+        /* ============ SECTION TITLE ============ */
+        .section-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--text);
+            text-align: center;
+        }
+        .section-title .accent { color: var(--accent); }
+
+        /* ============ BENEFITS - 4 بطاقات مرقمة ============ */
+        .benefits {
+            margin-bottom: 48px;
+        }
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .benefit-item {
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 20px;
-            margin-bottom: 32px;
-        }
-        .fit-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-        .fit-column h4 {
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .fit-column.yes h4 { color: var(--success); }
-        .fit-column.no h4 { color: var(--urgent); }
-        .fit-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-        .fit-list li {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.4;
+            padding: 20px 22px;
             display: flex;
             align-items: flex-start;
-            gap: 6px;
+            gap: 16px;
+            transition: var(--transition);
+        }
+        .benefit-item:hover {
+            border-color: var(--accent);
+            background: var(--card-hover);
+            transform: translateX(-4px);
+        }
+        [dir="ltr"] .benefit-item:hover { transform: translateX(4px); }
+        .benefit-num {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--accent);
+            background: rgba(43, 110, 217, 0.1);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            flex-shrink: 0;
+            letter-spacing: -0.5px;
+        }
+        .benefit-content h3 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .benefit-content p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
         }
 
-        /* قسم الأسئلة الشائعة FAQ */
+        /* ============ WHO AM I ============ */
+        .who-am-i {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            margin-bottom: 48px;
+        }
+        .who-am-i .section-title {
+            text-align: right;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+        [dir="ltr"] .who-am-i .section-title { text-align: left; }
+        .who-am-i p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        .who-am-i p:last-child { margin-bottom: 0; }
+        .who-am-i .highlight {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* ============ CTA BUTTON (الأساسي) ============ */
+        .cta-wrapper {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 400px;
+            padding: 18px 32px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-cta:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(43, 110, 217, 0.3);
+        }
+
+        /* ============ FAQ ============ */
         .faq-section {
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 20px;
-            margin-bottom: 32px;
+            padding: 24px 22px;
+            margin-bottom: 48px;
         }
+        .faq-section .section-title {
+            text-align: right;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+        [dir="ltr"] .faq-section .section-title { text-align: left; }
         .faq-item {
             border-bottom: 1px solid var(--border);
-            padding: 12px 0;
+            padding: 14px 0;
         }
         .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
         .faq-item:first-child { padding-top: 0; }
@@ -184,16 +263,49 @@
         .faq-a {
             font-size: 0.85rem;
             color: var(--text-secondary);
-            line-height: 1.5;
+            line-height: 1.6;
             padding-right: 24px;
         }
         [dir="ltr"] .faq-a { padding-right: 0; padding-left: 24px; }
 
-        /* قسم 3 خطوات بسطية */
+        /* ============ FORM CARD ============ */
+        .card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 32px 26px;
+            text-align: center;
+        }
+        .card-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--accent);
+        }
+        .card-sub {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .scarcity-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #F87171;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        /* خطوات */
         .steps-container {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 24px;
             text-align: center;
         }
@@ -214,38 +326,21 @@
             margin-bottom: 6px;
         }
         .step-text {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 600;
             color: var(--text-secondary);
         }
 
-        /* شريط الاستعجال */
-        .scarcity-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(43, 110, 217, 0.1);
-            border: 1px solid rgba(43, 110, 217, 0.3);
-            color: #60A5FA;
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 6px 14px;
-            border-radius: 20px;
-            margin-bottom: 16px;
-        }
-
-        /* نموذج الحجز */
-        .card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 32px 28px;
-            text-align: center;
-        }
-        .card-title { font-family: 'Cairo', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; color: var(--accent); }
-        .card-sub { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px; }
-
+        /* النموذج */
         .form-group { margin-bottom: 16px; text-align: right; }
         [dir="ltr"] .form-group { text-align: left; }
-        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary); }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
         .form-group label .req { color: var(--urgent); }
         .form-group input, .form-group textarea {
             width: 100%; padding: 14px 16px; background: var(--bg);
@@ -253,44 +348,79 @@
             font-size: 0.95rem; outline: none; transition: var(--transition);
             font-family: inherit;
         }
-        .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(43, 110, 217, 0.1); }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(43, 110, 217, 0.1);
+        }
         .form-group textarea { min-height: 90px; resize: none; }
 
         .btn-submit {
             width: 100%; padding: 16px; background: var(--accent); color: white;
-            border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 700;
+            border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 700;
             font-family: 'Cairo', sans-serif; cursor: pointer; transition: var(--transition);
             display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px;
         }
-        .btn-submit:hover { background: #1D5BC9; transform: translateY(-2px); }
+        .btn-submit:hover { background: var(--accent-hover); transform: translateY(-2px); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        /* شاشة النجاح */
+        /* ============ شاشة النجاح ============ */
         .success-box {
-            display: none; text-align: center; padding: 20px 10px;
+            display: none; text-align: center; padding: 30px 10px;
         }
-        .success-box i { font-size: 3.5rem; color: var(--success); margin-bottom: 16px; }
-        .success-box h3 { font-family: 'Cairo', sans-serif; font-size: 1.5rem; margin-bottom: 8px; }
-        .success-box p { color: var(--text-secondary); font-size: 1rem; margin-bottom: 24px; }
-        
+        .success-box .check-icon {
+            font-size: 3.5rem; margin-bottom: 16px; color: var(--success);
+        }
+        .success-box h3 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        .success-box .success-message {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 28px;
+            max-width: 420px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .success-box .success-message .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
         .btn-wa {
             display: inline-flex; align-items: center; justify-content: center; gap: 10px;
             width: 100%; padding: 16px; background: var(--whatsapp); color: white;
-            text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 1.1rem;
+            text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 1.05rem;
             font-family: 'Cairo', sans-serif; transition: var(--transition);
         }
         .btn-wa:hover { background: #20BA56; transform: translateY(-2px); }
 
-        .footer-note { text-align: center; margin-top: 32px; color: var(--text-muted); font-size: 0.75rem; opacity: 0.6; }
+        /* ============ FOOTER ============ */
+        .footer-note {
+            text-align: center;
+            margin-top: 32px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
 
+        /* ============ RESPONSIVE ============ */
         @media (max-width: 500px) {
-            .cards-grid { grid-template-columns: 1fr; gap: 10px; }
-            .t-card { display: flex; align-items: center; gap: 12px; text-align: right; padding: 12px 16px; }
-            [dir="ltr"] .t-card { text-align: left; }
-            .t-card i { margin: 0; font-size: 1.2rem; }
-            .t-card p { font-size: 0.9rem; }
-            .fit-grid { grid-template-columns: 1fr; gap: 16px; }
-            .card { padding: 24px 20px; }
-            .steps-container { grid-template-columns: 1fr; gap: 8px; }
+            .hero h1 { font-size: 1.5rem; }
+            .hero p { font-size: 0.95rem; }
+            .section-title { font-size: 1.2rem; }
+            .card { padding: 24px 18px; }
+            .who-am-i { padding: 22px 18px; }
+            .faq-section { padding: 20px 16px; }
+            .benefit-item { padding: 16px 16px; gap: 12px; }
+            .benefit-num { width: 38px; height: 38px; font-size: 0.95rem; }
+            .benefit-content h3 { font-size: 0.95rem; }
+            .benefit-content p { font-size: 0.8rem; }
+            .steps-container { grid-template-columns: 1fr; gap: 6px; }
             .step-item { display: flex; align-items: center; gap: 10px; text-align: right; padding: 10px 14px; }
             [dir="ltr"] .step-item { text-align: left; }
             .step-num { margin-bottom: 0; flex-shrink: 0; }
@@ -301,119 +431,200 @@
 
     <div class="container">
 
+        <!-- ============================================================
+             HEADER
+             ============================================================ -->
         <div class="header">
-            <div class="logo"><i data-lucide="target"></i><span>Haytoom</span></div>
-            <p data-ar="إذا بقيت كما أنت اليوم... لا تتوقع أن تتغير السنة القادمة." data-en="If you stay as you are today... don't expect to change next year.">إذا بقيت كما أنت اليوم... لا تتوقع أن تتغير السنة القادمة.</p>
-            
+            <div class="logo">
+                <i data-lucide="target"></i>
+                <span>Haytoom</span>
+            </div>
             <div class="lang-switcher">
                 <button class="lang-btn active" data-lang="ar">العربية</button>
                 <button class="lang-btn" data-lang="en">English</button>
             </div>
         </div>
 
-        <!-- لمن هذا؟ -->
-        <div class="target-section">
-            <div class="section-title" data-ar="لمن هذا؟" data-en="Who is this for?">لمن هذا؟</div>
-            <div class="cards-grid">
-                <div class="t-card">
-                    <i data-lucide="compass"></i>
-                    <p data-ar="تحس أنك عالق في مكانك كل يوم؟" data-en="Feel like you're stuck in the same place every day?">تحس أنك عالق في مكانك كل يوم؟</p>
-                </div>
-                <div class="t-card">
-                    <i data-lucide="smartphone-nfc"></i>
-                    <p data-ar="مدمن سكرولينق أو بورن أو ألعاب؟" data-en="Addicted to scrolling, porn, or gaming?">مدمن سكرولينق أو بورن أو ألعاب؟</p>
-                </div>
-                <div class="t-card">
-                    <i data-lucide="shield-check"></i>
-                    <p data-ar="حاب تحسين جسمك وبناء الانضباط؟" data-en="Want to build a better body & discipline?">حاب تحسين جسمك وبناء الانضباط؟</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- ماذا يحدث أثناء المكالمة؟ -->
-        <div class="benefits-box">
-            <div class="benefits-title">
+        <!-- ============================================================
+             HERO - أول شيء
+             ============================================================ -->
+        <div class="hero">
+            <h1>
+                <span data-ar="حاس روحك حاصل ومش عارف من وين تبدأ؟" data-en="Feeling stuck and don't know where to start?">
+                    حاس روحك حاصل ومش عارف من وين تبدأ؟
+                </span>
+            </h1>
+            <p data-ar="نعاونك تحدد المشكلة الحقيقية اللي واقفة في طريقك، ونبني معاك خطوات عملية تقدر تبدأ بها من اليوم." 
+               data-en="We help you identify the real problem blocking you, and build practical steps you can start today.">
+                نعاونك تحدد المشكلة الحقيقية اللي واقفة في طريقك، ونبني معاك خطوات عملية تقدر تبدأ بها من اليوم.
+            </p>
+            <div class="cta-badge">
                 <i data-lucide="phone-call"></i>
-                <span data-ar="ماذا يحدث أثناء المكالمة؟" data-en="What happens during the call?">ماذا يحدث أثناء المكالمة؟</span>
-            </div>
-            <ul class="benefits-list">
-                <li>
-                    <i data-lucide="check"></i>
-                    <span data-ar="نفهم وضعك الحالي." data-en="We understand your current situation.">نفهم وضعك الحالي.</span>
-                </li>
-                <li>
-                    <i data-lucide="check"></i>
-                    <span data-ar="نحدد أكبر شيء يعيق تقدمك." data-en="We identify the main thing holding you back.">نحدد أكبر شيء يعيق تقدمك.</span>
-                </li>
-                <li>
-                    <i data-lucide="check"></i>
-                    <span data-ar="نضع خطة بسيطة تبدأ بها من اليوم." data-en="We create a simple plan for you to start today.">نضع خطة بسيطة تبدأ بها من اليوم.</span>
-                </li>
-            </ul>
-        </div>
-
-        <!-- هل هذه الجلسة مناسبة لك؟ -->
-        <div class="fit-box">
-            <div class="section-title" style="margin-bottom: 12px;" data-ar="هل هذه الجلسة مناسبة لك؟" data-en="Is this session right for you?">هل هذه الجلسة مناسبة لك؟</div>
-            <div class="fit-grid">
-                <div class="fit-column yes">
-                    <h4 data-ar="مناسبة إذا:" data-en="Suitable if:">مناسبة إذا:</h4>
-                    <ul class="fit-list">
-                        <li>✅ <span data-ar="تريد خطة واضحة." data-en="You want a clear plan.">تريد خطة واضحة.</span></li>
-                        <li>✅ <span data-ar="مستعد للتطبيق." data-en="Ready to execute.">مستعد للتطبيق.</span></li>
-                        <li>✅ <span data-ar="تريد تحسين حياتك خطوة بخطوة." data-en="Want step-by-step progress.">تريد تحسين حياتك خطوة بخطوة.</span></li>
-                    </ul>
-                </div>
-                <div class="fit-column no">
-                    <h4 data-ar="غير مناسبة إذا:" data-en="NOT suitable if:">غير مناسبة إذا:</h4>
-                    <ul class="fit-list">
-                        <li>❌ <span data-ar="تبحث عن حلول سحرية." data-en="Looking for magic pills.">تبحث عن حلول سحرية.</span></li>
-                        <li>❌ <span data-ar="تريد التحفيز فقط." data-en="Looking only for motivation.">تريد التحفيز فقط.</span></li>
-                        <li>❌ <span data-ar="لن تطبق أي شيء بعد الجلسة." data-en="Won't take action after the call.">لن تطبق أي شيء بعد الجلسة.</span></li>
-                    </ul>
-                </div>
+                <span data-ar="مكالمة مجانية — بدون التزام" data-en="Free call — No commitment">مكالمة مجانية — بدون التزام</span>
             </div>
         </div>
 
-        <!-- الأسئلة الشائعة FAQ -->
+        <!-- ============================================================
+             BENEFITS - وش راح تستفاد؟
+             ============================================================ -->
+        <div class="benefits">
+            <div class="section-title">
+                <span data-ar="وش راح تستفاد من المكالمة؟" data-en="What will you gain from the call?">وش راح تستفاد من المكالمة؟</span>
+            </div>
+
+            <div class="benefits-list">
+
+                <div class="benefit-item">
+                    <div class="benefit-num">01</div>
+                    <div class="benefit-content">
+                        <h3 data-ar="نفهم وضعك الحالي" data-en="Understand your current situation">نفهم وضعك الحالي</h3>
+                        <p data-ar="وين راك، وش هي المشاكل اللي تواجهك، ووش حاولت تدير من قبل." 
+                           data-en="Where you are, what problems you face, and what you've tried before.">
+                            وين راك، وش هي المشاكل اللي تواجهك، ووش حاولت تدير من قبل.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-num">02</div>
+                    <div class="benefit-content">
+                        <h3 data-ar="نحدد الأولوية" data-en="Identify the priority">نحدد الأولوية</h3>
+                        <p data-ar="بدل ما تحاول تصلح حياتك كاملة في نفس الوقت، نحدد الشيء اللي لازم تبدأ به أولًا." 
+                           data-en="Instead of trying to fix everything at once, we identify what you need to start with first.">
+                            بدل ما تحاول تصلح حياتك كاملة في نفس الوقت، نحدد الشيء اللي لازم تبدأ به أولًا.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-num">03</div>
+                    <div class="benefit-content">
+                        <h3 data-ar="خطوات عملية" data-en="Practical steps">خطوات عملية</h3>
+                        <p data-ar="نخرجوا من المكالمة بخطوات واضحة تقدر تطبقها، مش مجرد كلام تحفيزي." 
+                           data-en="You leave the call with clear steps you can apply, not just motivational talk.">
+                            نخرجوا من المكالمة بخطوات واضحة تقدر تطبقها، مش مجرد كلام تحفيزي.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-num">04</div>
+                    <div class="benefit-content">
+                        <h3 data-ar="مصادر وأدوات" data-en="Resources & tools">مصادر وأدوات</h3>
+                        <p data-ar="إذا احتجت تتعلم أكثر عن مشكلتك، نوجهك للمصادر والأدوات المناسبة." 
+                           data-en="If you need to learn more about your problem, we guide you to the right resources and tools.">
+                            إذا احتجت تتعلم أكثر عن مشكلتك، نوجهك للمصادر والأدوات المناسبة.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================================
+             WHO AM I - من أنا؟
+             ============================================================ -->
+        <div class="who-am-i">
+            <div class="section-title">
+                <span data-ar="من أنا؟" data-en="Who am I?">من أنا؟</span>
+            </div>
+            <p>
+                <span class="highlight" data-ar="أنا هيثم، مؤسس Haytoom." data-en="I'm Haytoom, founder of Haytoom.">
+                    أنا هيثم، مؤسس Haytoom.
+                </span>
+            </p>
+            <p data-ar="أشارك ما أتعلمه وأطبقه حول تغيير السلوك، الانضباط، الصحة وبناء حياة أفضل — بدون كلام تحفيزي فارغ." 
+               data-en="I share what I learn and apply about behavior change, discipline, health and building a better life — without empty motivational talk.">
+                أشارك ما أتعلمه وأطبقه حول تغيير السلوك، الانضباط، الصحة وبناء حياة أفضل — بدون كلام تحفيزي فارغ.
+            </p>
+            <p data-ar="المحتوى اللي نقدمه مبني على التجربة الشخصية + البحث + التطبيق العملي." 
+               data-en="The content we provide is built on personal experience + research + practical application.">
+                المحتوى اللي نقدمه مبني على التجربة الشخصية + البحث + التطبيق العملي.
+            </p>
+            <p data-ar="هذه المكالمة هي محاولة لتحويل الأفكار إلى خطوات تناسب وضعك أنت." 
+               data-en="This call is an attempt to turn ideas into steps that fit YOUR situation.">
+                هذه المكالمة هي محاولة لتحويل الأفكار إلى خطوات تناسب وضعك أنت.
+            </p>
+        </div>
+
+        <!-- ============================================================
+             CTA BUTTON
+             ============================================================ -->
+        <div class="cta-wrapper">
+            <a href="#booking" class="btn-cta">
+                <i data-lucide="calendar-check"></i>
+                <span data-ar="احجز مكالمتك المجانية" data-en="Book Your Free Call">احجز مكالمتك المجانية</span>
+            </a>
+        </div>
+
+        <!-- ============================================================
+             FAQ
+             ============================================================ -->
         <div class="faq-section">
-            <div class="section-title" style="margin-bottom: 16px;" data-ar="الأسئلة الشائعة" data-en="Frequently Asked Questions">الأسئلة الشائعة</div>
-            
-            <div class="faq-item">
-                <div class="faq-q"><i data-lucide="help-circle"></i><span data-ar="لماذا الجلسة مجانية؟" data-en="Why is it free?">لماذا الجلسة مجانية؟</span></div>
-                <div class="faq-a" data-ar="لأنني أريد فهم المشاكل الحقيقية التي يواجهها الشباب وتحسين الجلسات قبل إطلاق النسخة المدفوعة." data-en="Because I want to understand the real problems young men face and refine my program before launching the paid version.">لأنني أريد فهم المشاكل الحقيقية التي يواجهها الشباب وتحسين الجلسات قبل إطلاق النسخة المدفوعة.</div>
+            <div class="section-title">
+                <span data-ar="الأسئلة الشائعة" data-en="Frequently Asked Questions">الأسئلة الشائعة</span>
             </div>
 
             <div class="faq-item">
-                <div class="faq-q"><i data-lucide="help-circle"></i><span data-ar="هل سأبيع لك شيئاً؟" data-en="Will you try to sell me something?">هل سأبيع لك شيئاً؟</span></div>
-                <div class="faq-a" data-ar="لا. الجلسة مجانية بالكامل، وفي النهاية القرار لك إذا أردت المتابعة مستقبلاً." data-en="No. The call is 100% free, and in the end, it's completely your choice if you want to continue later.">لا. الجلسة مجانية بالكامل، وفي النهاية القرار لك إذا أردت المتابعة مستقبلاً.</div>
+                <div class="faq-q">
+                    <i data-lucide="help-circle"></i>
+                    <span data-ar="لماذا المكالمة مجانية؟" data-en="Why is the call free?">لماذا المكالمة مجانية؟</span>
+                </div>
+                <div class="faq-a" data-ar="لأنني أريد فهم المشاكل الحقيقية التي يواجهها الشباب وتحسين الجلسات قبل إطلاق النسخة المدفوعة." 
+                     data-en="Because I want to understand the real problems young men face and refine the sessions before launching the paid version.">
+                    لأنني أريد فهم المشاكل الحقيقية التي يواجهها الشباب وتحسين الجلسات قبل إطلاق النسخة المدفوعة.
+                </div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-q"><i data-lucide="help-circle"></i><span data-ar="هل الجلسة مناسبة للمبتدئين؟" data-en="Is this suitable for beginners?">هل الجلسة مناسبة للمبتدئين؟</span></div>
-                <div class="faq-a" data-ar="نعم، خصوصاً إذا كنت لا تعرف من أين تبدأ." data-en="Yes, especially if you don't know where to start.">نعم، خصوصاً إذا كنت لا تعرف من أين تبدأ.</div>
+                <div class="faq-q">
+                    <i data-lucide="help-circle"></i>
+                    <span data-ar="هل راح تبيع لي شي؟" data-en="Will you sell me anything?">هل راح تبيع لي شي؟</span>
+                </div>
+                <div class="faq-a" data-ar="لا. المكالمة مجانية بالكامل، وفي النهاية القرار لك إذا أردت المتابعة مستقبلاً." 
+                     data-en="No. The call is 100% free, and in the end it's your choice if you want to continue later.">
+                    لا. المكالمة مجانية بالكامل، وفي النهاية القرار لك إذا أردت المتابعة مستقبلاً.
+                </div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-q"><i data-lucide="clock"></i><span data-ar="تفاصيل الجلسة" data-en="Session Details">تفاصيل الجلسة</span></div>
-                <div class="faq-a" data-ar="المدة: 30 دقيقة | المكان: WhatsApp | السعر: مجانية | الالتزام: لا يوجد." data-en="Duration: 30 mins | Location: WhatsApp | Price: Free | Commitment: None.">المدة: 30 دقيقة | المكان: WhatsApp | السعر: مجانية | الالتزام: لا يوجد.</div>
+                <div class="faq-q">
+                    <i data-lucide="help-circle"></i>
+                    <span data-ar="هل المكالمة مناسبة للمبتدئين؟" data-en="Is the call suitable for beginners?">هل المكالمة مناسبة للمبتدئين؟</span>
+                </div>
+                <div class="faq-a" data-ar="نعم، خصوصاً إذا كنت لا تعرف من أين تبدأ." 
+                     data-en="Yes, especially if you don't know where to start.">
+                    نعم، خصوصاً إذا كنت لا تعرف من أين تبدأ.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">
+                    <i data-lucide="clock"></i>
+                    <span data-ar="تفاصيل المكالمة" data-en="Call details">تفاصيل المكالمة</span>
+                </div>
+                <div class="faq-a" data-ar="المدة: 30 دقيقة | المكان: WhatsApp | السعر: مجانية | الالتزام: لا يوجد." 
+                     data-en="Duration: 30 mins | Location: WhatsApp | Price: Free | Commitment: None.">
+                    المدة: 30 دقيقة | المكان: WhatsApp | السعر: مجانية | الالتزام: لا يوجد.
+                </div>
             </div>
         </div>
 
-        <!-- نموذج الحجز -->
-        <div class="card">
-            
+        <!-- ============================================================
+             BOOKING FORM
+             ============================================================ -->
+        <div class="card" id="booking">
+
             <div id="formContainer">
-                
+
                 <div class="scarcity-badge">
                     <i data-lucide="users" style="width: 14px; height: 14px;"></i>
-                    <span data-ar="مجانية لأول 20 شخصاً فقط هذا الشهر" data-en="Free for the first 20 people only this month">مجانية لأول 20 شخصاً فقط هذا الشهر</span>
+                    <span data-ar="مجانية لأول 20 شخص فقط هذا الشهر" data-en="Free for the first 20 people only this month">مجانية لأول 20 شخص فقط هذا الشهر</span>
                 </div>
 
                 <div class="card-title" data-ar="احجز مكالمتك المجانية" data-en="Book Your Free Call">احجز مكالمتك المجانية</div>
-                <div class="card-sub" data-ar="املأ النموذج وسأقرأ كل ما تكتبه بتركيز" data-en="Fill out the form and I will personally review it">املأ النموذج وسأقرأ كل ما تكتبه بتركيز</div>
+                <div class="card-sub" data-ar="املأ النموذج وراح نتواصل معك على واتساب" data-en="Fill the form and I'll reach out on WhatsApp">املأ النموذج وراح نتواصل معك على واتساب</div>
 
-                <!-- الخطوات الثلاث -->
                 <div class="steps-container">
                     <div class="step-item">
                         <span class="step-num">1</span>
@@ -421,11 +632,11 @@
                     </div>
                     <div class="step-item">
                         <span class="step-num">2</span>
-                        <span class="step-text" data-ar="أتواصل معك عبر واتساب" data-en="Connect on WhatsApp">أتواصل معك عبر واتساب</span>
+                        <span class="step-text" data-ar="نتواصل عبر واتساب" data-en="Connect on WhatsApp">نتواصل عبر واتساب</span>
                     </div>
                     <div class="step-item">
                         <span class="step-num">3</span>
-                        <span class="step-text" data-ar="نحدد موعد الجلسة" data-en="Schedule session">نحدد موعد الجلسة</span>
+                        <span class="step-text" data-ar="نحدد موعد المكالمة" data-en="Schedule the call">نحدد موعد المكالمة</span>
                     </div>
                 </div>
 
@@ -439,12 +650,8 @@
                         <input type="number" id="age" name="age" placeholder="مثال: 22" required />
                     </div>
                     <div class="form-group">
-                        <label><span data-ar="رقم الجوال" data-en="Phone Number">رقم الجوال</span> <span class="req">*</span></label>
+                        <label><span data-ar="رقم واتساب" data-en="WhatsApp Number">رقم واتساب</span> <span class="req">*</span></label>
                         <input type="tel" id="phone" name="phone" placeholder="مثال: 0500000000" dir="ltr" style="text-align: right;" required />
-                    </div>
-                    <div class="form-group">
-                        <label><span data-ar="ما هي أهدافك؟" data-en="What are your goals?">ما هي أهدافك؟</span> <span class="req">*</span></label>
-                        <textarea id="goals" name="goals" placeholder="مثال: أريد انضباطاً يومياً، تحسين لياقتي..." required></textarea>
                     </div>
                     <div class="form-group">
                         <label><span data-ar="أكبر مشكلة تواجهك حالياً؟" data-en="Biggest problem you face now?">أكبر مشكلة تواجهك حالياً؟</span> <span class="req">*</span></label>
@@ -458,12 +665,15 @@
                 </form>
             </div>
 
-            <!-- شاشة النجاح (المُعدّلة) -->
+            <!-- شاشة النجاح -->
             <div id="successBox" class="success-box">
-                <i data-lucide="check-circle-2"></i>
-                <h3 data-ar="تم استلام طلبك بنجاح!" data-en="Your request has been received!">تم استلام طلبك بنجاح!</h3>
-                <p data-ar="بقيت خطوة واحدة فقط لتأكيد الحجز: أرسل لي رسالة على واتساب." data-en="One last step to confirm your booking: Send me a message on WhatsApp.">بقيت خطوة واحدة فقط لتأكيد الحجز: أرسل لي رسالة على واتساب.</p>
-                
+                <div class="check-icon">✅</div>
+                <h3 data-ar="تم استلام طلبك بنجاح." data-en="Your request has been received.">تم استلام طلبك بنجاح.</h3>
+                <div class="success-message" data-ar="بقيت <span class='highlight'>خطوة واحدة فقط</span> لتأكيد الحجز: أرسل لي رسالة على واتساب." 
+                     data-en="Only <span class='highlight'>one step left</span> to confirm your booking: send me a message on WhatsApp.">
+                    بقيت <span class="highlight">خطوة واحدة فقط</span> لتأكيد الحجز: أرسل لي رسالة على واتساب.
+                </div>
+
                 <a id="waBtn" href="#" target="_blank" class="btn-wa">
                     <i data-lucide="message-square"></i>
                     <span data-ar="تواصل معي على واتساب" data-en="Contact Me on WhatsApp">تواصل معي على واتساب</span>
@@ -472,13 +682,19 @@
 
         </div>
 
-        <div class="footer-note" data-ar="© 2026 Haytoom — بياناتك في أمان تام" data-en="© 2026 Haytoom — Your data is 100% safe">© 2026 Haytoom — بياناتك في أمان تام</div>
+        <div class="footer-note" data-ar="© 2026 Haytoom — بياناتك في أمان تام" data-en="© 2026 Haytoom — Your data is 100% safe">
+            © 2026 Haytoom — بياناتك في أمان تام
+        </div>
     </div>
 
+    <!-- ============================================================
+         SCRIPTS
+         ============================================================ -->
     <script>
         lucide.createIcons();
 
-        const FORMSPREE_URL = "https://formspree.io/f/mljrbodp"; 
+        const FORMSPREE_URL = "https://formspree.io/f/mljrbodp";
+        const WHATSAPP_NUMBER = "213658514143";
         let currentLang = 'ar';
 
         const placeholders = {
@@ -486,18 +702,17 @@
                 name: "مثال: أحمد",
                 age: "مثال: 22",
                 phone: "مثال: 0500000000",
-                goals: "مثال: أريد انضباطاً يومياً، تحسين لياقتي...",
                 challenge: "مثال: أؤجل كل شيء، لا أستطيع الالتزام..."
             },
             en: {
                 name: "e.g., Alex",
                 age: "e.g., 22",
                 phone: "e.g., +123456789",
-                goals: "e.g., Daily discipline, fitness improvement...",
                 challenge: "e.g., Procrastination, lack of consistency..."
             }
         };
 
+        // ============ LANGUAGE SWITCHER ============
         document.querySelectorAll('.lang-btn').forEach(btn => {
             btn.addEventListener('click', function() {
                 const lang = this.dataset.lang;
@@ -510,13 +725,16 @@
                 document.documentElement.lang = lang;
 
                 document.querySelectorAll('[data-ar][data-en]').forEach(el => {
-                    el.textContent = lang === 'ar' ? el.dataset.ar : el.dataset.en;
+                    if (el.classList.contains('success-message')) {
+                        el.innerHTML = lang === 'ar' ? el.dataset.ar : el.dataset.en;
+                    } else {
+                        el.textContent = lang === 'ar' ? el.dataset.ar : el.dataset.en;
+                    }
                 });
 
                 document.getElementById('name').placeholder = placeholders[lang].name;
                 document.getElementById('age').placeholder = placeholders[lang].age;
                 document.getElementById('phone').placeholder = placeholders[lang].phone;
-                document.getElementById('goals').placeholder = placeholders[lang].goals;
                 document.getElementById('challenge').placeholder = placeholders[lang].challenge;
 
                 document.getElementById('phone').style.textAlign = lang === 'ar' ? 'right' : 'left';
@@ -525,23 +743,24 @@
             });
         });
 
-        const formFields = ['name', 'age', 'phone', 'goals', 'challenge'];
+        // ============ حفظ بيانات النموذج مؤقتاً ============
+        const formFields = ['name', 'age', 'phone', 'challenge'];
         formFields.forEach(id => {
             const el = document.getElementById(id);
             const savedVal = localStorage.getItem('haytoom_form_' + id);
             if (savedVal) el.value = savedVal;
-            
             el.addEventListener('input', () => {
                 localStorage.setItem('haytoom_form_' + id, el.value);
             });
         });
 
+        // ============ إرسال النموذج ============
         async function handleFormSubmit(event) {
             event.preventDefault();
 
             const submitBtn = document.getElementById('submitBtn');
             const btnText = document.getElementById('btnText');
-            
+
             submitBtn.disabled = true;
             btnText.textContent = currentLang === 'ar' ? 'جاري تسجيل حجزك...' : 'Booking your call...';
 
@@ -566,7 +785,7 @@
                         waMessage = `Hey! 👋\nI'm (${name}), I just booked a free call through the website and I'm ready to start.`;
                     }
 
-                    const waUrl = `https://wa.me/213658514143?text=${encodeURIComponent(waMessage)}`;
+                    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
                     document.getElementById('waBtn').href = waUrl;
 
                     document.getElementById('formContainer').style.display = 'none';
