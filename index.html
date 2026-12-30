@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Haytoom | مكالمة مجانية — بدون التزام</title>
+    <meta name="description" content="مكالمة مجانية 30 دقيقة لتحديد مشكلتك الحقيقية وبناء خطوات عملية تبدأ بها اليوم. بدون التزام." />
+    <meta property="og:title" content="Haytoom | مكالمة مجانية — بدون التزام" />
+    <meta property="og:description" content="نعاونك تحدد المشكلة الحقيقية اللي واقفة في طريقك، ونبني معاك خطوات عملية." />
+    <meta property="og:type" content="website" />
 
     <!-- Google Fonts & Lucide Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -11,6 +15,7 @@
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         :root {
             --bg: #0A0A0A;
             --card: #141414;
@@ -18,7 +23,7 @@
             --border: rgba(255, 255, 255, 0.08);
             --text: #F0F0F0;
             --text-secondary: #9A9AAB;
-            --text-muted: #6B6B7A;
+            --text-muted: #8A8A9A;
             --accent: #2B6ED9;
             --accent-hover: #1D5BC9;
             --whatsapp: #25D366;
@@ -73,6 +78,26 @@
         }
         .lang-switcher .lang-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
 
+        .wa-header-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 8px 18px;
+            background: rgba(37, 211, 102, 0.12);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            color: #25D366;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .wa-header-btn:hover {
+            background: rgba(37, 211, 102, 0.2);
+            transform: translateY(-1px);
+        }
+
         /* ============ HERO ============ */
         .hero {
             text-align: center;
@@ -120,7 +145,7 @@
         }
         .section-title .accent { color: var(--accent); }
 
-        /* ============ BENEFITS - 4 بطاقات مرقمة ============ */
+        /* ============ BENEFITS ============ */
         .benefits {
             margin-bottom: 48px;
         }
@@ -199,7 +224,38 @@
             font-weight: 600;
         }
 
-        /* ============ CTA BUTTON (الأساسي) ============ */
+        /* ============ WHAT YOU'LL GET ============ */
+        .what-you-get {
+            margin-bottom: 48px;
+        }
+        .get-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-right: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+        [dir="ltr"] .get-item {
+            border-right: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+        }
+        .get-icon {
+            color: var(--accent);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .get-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ============ CTA BUTTON ============ */
         .cta-wrapper {
             text-align: center;
             margin-bottom: 48px;
@@ -354,6 +410,19 @@
         }
         .form-group textarea { min-height: 90px; resize: none; }
 
+        .form-error {
+            display: none;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #F87171;
+            font-size: 0.85rem;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            text-align: right;
+        }
+        [dir="ltr"] .form-error { text-align: left; }
+
         .btn-submit {
             width: 100%; padding: 16px; background: var(--accent); color: white;
             border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 700;
@@ -405,7 +474,7 @@
             margin-top: 32px;
             color: var(--text-muted);
             font-size: 0.75rem;
-            opacity: 0.6;
+            opacity: 0.7;
         }
 
         /* ============ RESPONSIVE ============ */
@@ -431,9 +500,7 @@
 
     <div class="container">
 
-        <!-- ============================================================
-             HEADER
-             ============================================================ -->
+        <!-- HEADER -->
         <div class="header">
             <div class="logo">
                 <i data-lucide="target"></i>
@@ -443,18 +510,20 @@
                 <button class="lang-btn active" data-lang="ar">العربية</button>
                 <button class="lang-btn" data-lang="en">English</button>
             </div>
+            <a href="https://wa.me/213658514143?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9" target="_blank" class="wa-header-btn">
+                <i data-lucide="message-circle"></i>
+                <span data-ar="راسلني على واتساب" data-en="Message me on WhatsApp">راسلني على واتساب</span>
+            </a>
         </div>
 
-        <!-- ============================================================
-             HERO - أول شيء
-             ============================================================ -->
+        <!-- HERO -->
         <div class="hero">
             <h1>
                 <span data-ar="حاس روحك حاصل ومش عارف من وين تبدأ؟" data-en="Feeling stuck and don't know where to start?">
                     حاس روحك حاصل ومش عارف من وين تبدأ؟
                 </span>
             </h1>
-            <p data-ar="نعاونك تحدد المشكلة الحقيقية اللي واقفة في طريقك، ونبني معاك خطوات عملية تقدر تبدأ بها من اليوم." 
+            <p data-ar="نعاونك تحدد المشكلة الحقيقية اللي واقفة في طريقك، ونبني معاك خطوات عملية تقدر تبدأ بها من اليوم."
                data-en="We help you identify the real problem blocking you, and build practical steps you can start today.">
                 نعاونك تحدد المشكلة الحقيقية اللي واقفة في طريقك، ونبني معاك خطوات عملية تقدر تبدأ بها من اليوم.
             </p>
@@ -464,9 +533,7 @@
             </div>
         </div>
 
-        <!-- ============================================================
-             BENEFITS - وش راح تستفاد؟
-             ============================================================ -->
+        <!-- BENEFITS -->
         <div class="benefits">
             <div class="section-title">
                 <span data-ar="وش راح تستفاد من المكالمة؟" data-en="What will you gain from the call?">وش راح تستفاد من المكالمة؟</span>
@@ -478,7 +545,7 @@
                     <div class="benefit-num">01</div>
                     <div class="benefit-content">
                         <h3 data-ar="نفهم وضعك الحالي" data-en="Understand your current situation">نفهم وضعك الحالي</h3>
-                        <p data-ar="وين راك، وش هي المشاكل اللي تواجهك، ووش حاولت تدير من قبل." 
+                        <p data-ar="وين راك، وش هي المشاكل اللي تواجهك، ووش حاولت تدير من قبل."
                            data-en="Where you are, what problems you face, and what you've tried before.">
                             وين راك، وش هي المشاكل اللي تواجهك، ووش حاولت تدير من قبل.
                         </p>
@@ -489,7 +556,7 @@
                     <div class="benefit-num">02</div>
                     <div class="benefit-content">
                         <h3 data-ar="نحدد الأولوية" data-en="Identify the priority">نحدد الأولوية</h3>
-                        <p data-ar="بدل ما تحاول تصلح حياتك كاملة في نفس الوقت، نحدد الشيء اللي لازم تبدأ به أولًا." 
+                        <p data-ar="بدل ما تحاول تصلح حياتك كاملة في نفس الوقت، نحدد الشيء اللي لازم تبدأ به أولًا."
                            data-en="Instead of trying to fix everything at once, we identify what you need to start with first.">
                             بدل ما تحاول تصلح حياتك كاملة في نفس الوقت، نحدد الشيء اللي لازم تبدأ به أولًا.
                         </p>
@@ -500,7 +567,7 @@
                     <div class="benefit-num">03</div>
                     <div class="benefit-content">
                         <h3 data-ar="خطوات عملية" data-en="Practical steps">خطوات عملية</h3>
-                        <p data-ar="نخرجوا من المكالمة بخطوات واضحة تقدر تطبقها، مش مجرد كلام تحفيزي." 
+                        <p data-ar="نخرجوا من المكالمة بخطوات واضحة تقدر تطبقها، مش مجرد كلام تحفيزي."
                            data-en="You leave the call with clear steps you can apply, not just motivational talk.">
                             نخرجوا من المكالمة بخطوات واضحة تقدر تطبقها، مش مجرد كلام تحفيزي.
                         </p>
@@ -511,7 +578,7 @@
                     <div class="benefit-num">04</div>
                     <div class="benefit-content">
                         <h3 data-ar="مصادر وأدوات" data-en="Resources & tools">مصادر وأدوات</h3>
-                        <p data-ar="إذا احتجت تتعلم أكثر عن مشكلتك، نوجهك للمصادر والأدوات المناسبة." 
+                        <p data-ar="إذا احتجت تتعلم أكثر عن مشكلتك، نوجهك للمصادر والأدوات المناسبة."
                            data-en="If you need to learn more about your problem, we guide you to the right resources and tools.">
                             إذا احتجت تتعلم أكثر عن مشكلتك، نوجهك للمصادر والأدوات المناسبة.
                         </p>
@@ -521,9 +588,7 @@
             </div>
         </div>
 
-        <!-- ============================================================
-             WHO AM I - من أنا؟
-             ============================================================ -->
+        <!-- WHO AM I -->
         <div class="who-am-i">
             <div class="section-title">
                 <span data-ar="من أنا؟" data-en="Who am I?">من أنا؟</span>
@@ -533,23 +598,52 @@
                     أنا هيثم، مؤسس Haytoom.
                 </span>
             </p>
-            <p data-ar="أشارك ما أتعلمه وأطبقه حول تغيير السلوك، الانضباط، الصحة وبناء حياة أفضل — بدون كلام تحفيزي فارغ." 
+            <p data-ar="أشارك ما أتعلمه وأطبقه حول تغيير السلوك، الانضباط، الصحة وبناء حياة أفضل — بدون كلام تحفيزي فارغ."
                data-en="I share what I learn and apply about behavior change, discipline, health and building a better life — without empty motivational talk.">
                 أشارك ما أتعلمه وأطبقه حول تغيير السلوك، الانضباط، الصحة وبناء حياة أفضل — بدون كلام تحفيزي فارغ.
             </p>
-            <p data-ar="المحتوى اللي نقدمه مبني على التجربة الشخصية + البحث + التطبيق العملي." 
+            <p data-ar="المحتوى اللي نقدمه مبني على التجربة الشخصية + البحث + التطبيق العملي."
                data-en="The content we provide is built on personal experience + research + practical application.">
                 المحتوى اللي نقدمه مبني على التجربة الشخصية + البحث + التطبيق العملي.
             </p>
-            <p data-ar="هذه المكالمة هي محاولة لتحويل الأفكار إلى خطوات تناسب وضعك أنت." 
+            <p data-ar="هذه المكالمة هي محاولة لتحويل الأفكار إلى خطوات تناسب وضعك أنت."
                data-en="This call is an attempt to turn ideas into steps that fit YOUR situation.">
                 هذه المكالمة هي محاولة لتحويل الأفكار إلى خطوات تناسب وضعك أنت.
             </p>
         </div>
 
-        <!-- ============================================================
-             CTA BUTTON
-             ============================================================ -->
+        <!-- WHAT YOU'LL GET -->
+        <div class="what-you-get">
+            <div class="section-title">
+                <span data-ar="ماذا ستخرج به من المكالمة؟" data-en="What will you walk away with?">ماذا ستخرج به من المكالمة؟</span>
+            </div>
+
+            <div class="get-item">
+                <div class="get-icon"><i data-lucide="target"></i></div>
+                <div class="get-text" data-ar="تحديد واضح للمشكلة الحقيقية التي تعيقك — لا الأعراض، بل السبب الجذري."
+                     data-en="A clear identification of the real problem blocking you — not the symptoms, but the root cause.">
+                    تحديد واضح للمشكلة الحقيقية التي تعيقك — لا الأعراض، بل السبب الجذري.
+                </div>
+            </div>
+
+            <div class="get-item">
+                <div class="get-icon"><i data-lucide="list-ordered"></i></div>
+                <div class="get-text" data-ar="أولوية واحدة واضحة: ما الذي يجب أن تبدأ به غداً، وما الذي يمكن تأجيله."
+                     data-en="One clear priority: what you should start tomorrow, and what can wait.">
+                    أولوية واحدة واضحة: ما الذي يجب أن تبدأ به غداً، وما الذي يمكن تأجيله.
+                </div>
+            </div>
+
+            <div class="get-item">
+                <div class="get-icon"><i data-lucide="zap"></i></div>
+                <div class="get-text" data-ar="خطوة عملية صغيرة قابلة للتطبيق فوراً — لا خطة مثالية مؤجلة."
+                     data-en="One small practical step you can apply immediately — not a perfect plan postponed.">
+                    خطوة عملية صغيرة قابلة للتطبيق فوراً — لا خطة مثالية مؤجلة.
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA BUTTON -->
         <div class="cta-wrapper">
             <a href="#booking" class="btn-cta">
                 <i data-lucide="calendar-check"></i>
@@ -557,9 +651,7 @@
             </a>
         </div>
 
-        <!-- ============================================================
-             FAQ
-             ============================================================ -->
+        <!-- FAQ -->
         <div class="faq-section">
             <div class="section-title">
                 <span data-ar="الأسئلة الشائعة" data-en="Frequently Asked Questions">الأسئلة الشائعة</span>
@@ -570,7 +662,7 @@
                     <i data-lucide="help-circle"></i>
                     <span data-ar="لماذا المكالمة مجانية؟" data-en="Why is the call free?">لماذا المكالمة مجانية؟</span>
                 </div>
-                <div class="faq-a" data-ar="لأنني أريد فهم المشاكل الحقيقية التي يواجهها الشباب وتحسين الجلسات قبل إطلاق النسخة المدفوعة." 
+                <div class="faq-a" data-ar="لأنني أريد فهم المشاكل الحقيقية التي يواجهها الشباب وتحسين الجلسات قبل إطلاق النسخة المدفوعة."
                      data-en="Because I want to understand the real problems young men face and refine the sessions before launching the paid version.">
                     لأنني أريد فهم المشاكل الحقيقية التي يواجهها الشباب وتحسين الجلسات قبل إطلاق النسخة المدفوعة.
                 </div>
@@ -581,7 +673,7 @@
                     <i data-lucide="help-circle"></i>
                     <span data-ar="هل راح تبيع لي شي؟" data-en="Will you sell me anything?">هل راح تبيع لي شي؟</span>
                 </div>
-                <div class="faq-a" data-ar="لا. المكالمة مجانية بالكامل، وفي النهاية القرار لك إذا أردت المتابعة مستقبلاً." 
+                <div class="faq-a" data-ar="لا. المكالمة مجانية بالكامل، وفي النهاية القرار لك إذا أردت المتابعة مستقبلاً."
                      data-en="No. The call is 100% free, and in the end it's your choice if you want to continue later.">
                     لا. المكالمة مجانية بالكامل، وفي النهاية القرار لك إذا أردت المتابعة مستقبلاً.
                 </div>
@@ -592,7 +684,7 @@
                     <i data-lucide="help-circle"></i>
                     <span data-ar="هل المكالمة مناسبة للمبتدئين؟" data-en="Is the call suitable for beginners?">هل المكالمة مناسبة للمبتدئين؟</span>
                 </div>
-                <div class="faq-a" data-ar="نعم، خصوصاً إذا كنت لا تعرف من أين تبدأ." 
+                <div class="faq-a" data-ar="نعم، خصوصاً إذا كنت لا تعرف من أين تبدأ."
                      data-en="Yes, especially if you don't know where to start.">
                     نعم، خصوصاً إذا كنت لا تعرف من أين تبدأ.
                 </div>
@@ -603,23 +695,21 @@
                     <i data-lucide="clock"></i>
                     <span data-ar="تفاصيل المكالمة" data-en="Call details">تفاصيل المكالمة</span>
                 </div>
-                <div class="faq-a" data-ar="المدة: 30 دقيقة | المكان: WhatsApp | السعر: مجانية | الالتزام: لا يوجد." 
+                <div class="faq-a" data-ar="المدة: 30 دقيقة | المكان: WhatsApp | السعر: مجانية | الالتزام: لا يوجد."
                      data-en="Duration: 30 mins | Location: WhatsApp | Price: Free | Commitment: None.">
                     المدة: 30 دقيقة | المكان: WhatsApp | السعر: مجانية | الالتزام: لا يوجد.
                 </div>
             </div>
         </div>
 
-        <!-- ============================================================
-             BOOKING FORM
-             ============================================================ -->
+        <!-- BOOKING FORM -->
         <div class="card" id="booking">
 
             <div id="formContainer">
 
                 <div class="scarcity-badge">
                     <i data-lucide="users" style="width: 14px; height: 14px;"></i>
-                    <span data-ar="مجانية لأول 20 شخص فقط هذا الشهر" data-en="Free for the first 20 people only this month">مجانية لأول 20 شخص فقط هذا الشهر</span>
+                    <span data-ar="مجانية حالياً — خلال مرحلة بناء الخدمة (أول 20 متابعة)" data-en="Currently free — during the service-building phase (first 20 follow-ups)">مجانية حالياً — خلال مرحلة بناء الخدمة (أول 20 متابعة)</span>
                 </div>
 
                 <div class="card-title" data-ar="احجز مكالمتك المجانية" data-en="Book Your Free Call">احجز مكالمتك المجانية</div>
@@ -651,11 +741,15 @@
                     </div>
                     <div class="form-group">
                         <label><span data-ar="رقم واتساب" data-en="WhatsApp Number">رقم واتساب</span> <span class="req">*</span></label>
-                        <input type="tel" id="phone" name="phone" placeholder="مثال: 0500000000" dir="ltr" style="text-align: right;" required />
+                        <input type="tel" id="phone" name="phone" placeholder="مثال: 0500000000" dir="ltr" style="text-align: right;" pattern="[0-9+\s]{8,15}" title="أدخل رقماً صحيحاً (8-15 رقماً)" required />
                     </div>
                     <div class="form-group">
                         <label><span data-ar="أكبر مشكلة تواجهك حالياً؟" data-en="Biggest problem you face now?">أكبر مشكلة تواجهك حالياً؟</span> <span class="req">*</span></label>
                         <textarea id="challenge" name="challenge" placeholder="مثال: أؤجل كل شيء، لا أستطيع الالتزام..." required></textarea>
+                    </div>
+
+                    <div id="formError" class="form-error">
+                        <span id="formErrorText"></span>
                     </div>
 
                     <button type="submit" id="submitBtn" class="btn-submit">
@@ -669,7 +763,7 @@
             <div id="successBox" class="success-box">
                 <div class="check-icon">✅</div>
                 <h3 data-ar="تم استلام طلبك بنجاح." data-en="Your request has been received.">تم استلام طلبك بنجاح.</h3>
-                <div class="success-message" data-ar="بقيت <span class='highlight'>خطوة واحدة فقط</span> لتأكيد الحجز: أرسل لي رسالة على واتساب." 
+                <div class="success-message" data-ar="بقيت <span class='highlight'>خطوة واحدة فقط</span> لتأكيد الحجز: أرسل لي رسالة على واتساب."
                      data-en="Only <span class='highlight'>one step left</span> to confirm your booking: send me a message on WhatsApp.">
                     بقيت <span class="highlight">خطوة واحدة فقط</span> لتأكيد الحجز: أرسل لي رسالة على واتساب.
                 </div>
@@ -687,9 +781,6 @@
         </div>
     </div>
 
-    <!-- ============================================================
-         SCRIPTS
-         ============================================================ -->
     <script>
         lucide.createIcons();
 
@@ -758,6 +849,8 @@
         async function handleFormSubmit(event) {
             event.preventDefault();
 
+            document.getElementById('formError').style.display = 'none';
+
             const submitBtn = document.getElementById('submitBtn');
             const btnText = document.getElementById('btnText');
 
@@ -794,7 +887,12 @@
                     throw new Error('فشل الإرسال');
                 }
             } catch (error) {
-                alert(currentLang === 'ar' ? 'حدث خطأ أثناء الإرسال، حاول مرة أخرى.' : 'Error submitting. Please try again.');
+                const errBox = document.getElementById('formError');
+                const errText = document.getElementById('formErrorText');
+                errText.textContent = currentLang === 'ar'
+                    ? 'حدث خطأ أثناء الإرسال، حاول مرة أخرى.'
+                    : 'Error submitting. Please try again.';
+                errBox.style.display = 'block';
                 submitBtn.disabled = false;
                 btnText.textContent = currentLang === 'ar' ? 'احجز مكالمتي المجانية' : 'Book My Free Call';
             }
