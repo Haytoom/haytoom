@@ -8,14 +8,21 @@
     <meta property="og:title" content="Haytoom | مكالمة مجانية — بدون التزام" />
     <meta property="og:description" content="نعاونك تحدد المشكلة الحقيقية اللي واقفة في طريقك، ونبني معاك خطوات عملية." />
     <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0A0A0A" />
 
     <!-- Google Fonts & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet" />
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
+        /* ============================================================
+           RESET & VARIABLES
+           ============================================================ */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
+
         :root {
             --bg: #0A0A0A;
             --card: #141414;
@@ -43,11 +50,14 @@
             display: flex;
             align-items: flex-start;
             justify-content: center;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container { max-width: 620px; width: 100%; padding: 20px 0; }
 
-        /* ============ HEADER ============ */
+        /* ============================================================
+           HEADER
+           ============================================================ */
         .header {
             text-align: center;
             margin-bottom: 36px;
@@ -73,10 +83,12 @@
         .lang-switcher .lang-btn {
             background: transparent; border: 1px solid var(--border);
             color: var(--text-muted); padding: 6px 18px; border-radius: 20px;
-            font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: var(--transition);
-            font-family: inherit;
+            font-size: 0.75rem; font-weight: 700; cursor: pointer;
+            transition: var(--transition); font-family: inherit;
         }
-        .lang-switcher .lang-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+        .lang-switcher .lang-btn.active {
+            background: var(--accent); border-color: var(--accent); color: white;
+        }
 
         .wa-header-btn {
             display: inline-flex;
@@ -98,7 +110,9 @@
             transform: translateY(-1px);
         }
 
-        /* ============ HERO ============ */
+        /* ============================================================
+           HERO
+           ============================================================ */
         .hero {
             text-align: center;
             margin-bottom: 48px;
@@ -134,7 +148,9 @@
         }
         .hero .cta-badge i { font-size: 1rem; }
 
-        /* ============ SECTION TITLE ============ */
+        /* ============================================================
+           SECTION TITLE
+           ============================================================ */
         .section-title {
             font-family: 'Cairo', sans-serif;
             font-size: 1.4rem;
@@ -145,15 +161,12 @@
         }
         .section-title .accent { color: var(--accent); }
 
-        /* ============ BENEFITS ============ */
-        .benefits {
-            margin-bottom: 48px;
-        }
-        .benefits-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        /* ============================================================
+           BENEFITS
+           ============================================================ */
+        .benefits { margin-bottom: 48px; }
+        .benefits-list { display: flex; flex-direction: column; gap: 12px; }
+
         .benefit-item {
             background: var(--card);
             border: 1px solid var(--border);
@@ -170,6 +183,7 @@
             transform: translateX(-4px);
         }
         [dir="ltr"] .benefit-item:hover { transform: translateX(4px); }
+
         .benefit-num {
             font-family: 'Cairo', sans-serif;
             font-size: 1.1rem;
@@ -198,7 +212,9 @@
             line-height: 1.6;
         }
 
-        /* ============ WHO AM I ============ */
+        /* ============================================================
+           WHO AM I
+           ============================================================ */
         .who-am-i {
             background: var(--card);
             border: 1px solid var(--border);
@@ -219,15 +235,13 @@
             margin-bottom: 12px;
         }
         .who-am-i p:last-child { margin-bottom: 0; }
-        .who-am-i .highlight {
-            color: var(--text);
-            font-weight: 600;
-        }
+        .who-am-i .highlight { color: var(--text); font-weight: 600; }
 
-        /* ============ WHAT YOU'LL GET ============ */
-        .what-you-get {
-            margin-bottom: 48px;
-        }
+        /* ============================================================
+           WHAT YOU'LL GET
+           ============================================================ */
+        .what-you-get { margin-bottom: 48px; }
+
         .get-item {
             background: var(--card);
             border: 1px solid var(--border);
@@ -255,7 +269,9 @@
             line-height: 1.7;
         }
 
-        /* ============ CTA BUTTON ============ */
+        /* ============================================================
+           CTA BUTTON
+           ============================================================ */
         .cta-wrapper {
             text-align: center;
             margin-bottom: 48px;
@@ -285,7 +301,9 @@
             box-shadow: 0 12px 30px rgba(43, 110, 217, 0.3);
         }
 
-        /* ============ FAQ ============ */
+        /* ============================================================
+           FAQ
+           ============================================================ */
         .faq-section {
             background: var(--card);
             border: 1px solid var(--border);
@@ -299,12 +317,14 @@
             margin-bottom: 16px;
         }
         [dir="ltr"] .faq-section .section-title { text-align: left; }
+
         .faq-item {
             border-bottom: 1px solid var(--border);
             padding: 14px 0;
         }
         .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
         .faq-item:first-child { padding-top: 0; }
+
         .faq-q {
             font-family: 'Cairo', sans-serif;
             font-size: 0.95rem;
@@ -324,10 +344,14 @@
         }
         [dir="ltr"] .faq-a { padding-right: 0; padding-left: 24px; }
 
-        /* ============ FORM CARD ============ */
+        /* ============================================================
+           FORM CARD
+           ============================================================ */
         .card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 32px 26px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 26px;
             text-align: center;
         }
         .card-title {
@@ -357,7 +381,6 @@
             margin-bottom: 16px;
         }
 
-        /* خطوات */
         .steps-container {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -387,9 +410,9 @@
             color: var(--text-secondary);
         }
 
-        /* النموذج */
         .form-group { margin-bottom: 16px; text-align: right; }
         [dir="ltr"] .form-group { text-align: left; }
+
         .form-group label {
             display: block;
             font-size: 0.85rem;
@@ -398,13 +421,22 @@
             color: var(--text-secondary);
         }
         .form-group label .req { color: var(--urgent); }
-        .form-group input, .form-group textarea {
-            width: 100%; padding: 14px 16px; background: var(--bg);
-            border: 1px solid var(--border); border-radius: 8px; color: white;
-            font-size: 0.95rem; outline: none; transition: var(--transition);
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
             font-family: inherit;
         }
-        .form-group input:focus, .form-group textarea:focus {
+        .form-group input:focus,
+        .form-group textarea:focus {
             border-color: var(--accent);
             box-shadow: 0 0 0 3px rgba(43, 110, 217, 0.1);
         }
@@ -424,20 +456,44 @@
         [dir="ltr"] .form-error { text-align: left; }
 
         .btn-submit {
-            width: 100%; padding: 16px; background: var(--accent); color: white;
-            border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 700;
-            font-family: 'Cairo', sans-serif; cursor: pointer; transition: var(--transition);
-            display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px;
+            width: 100%;
+            padding: 16px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
         }
-        .btn-submit:hover { background: var(--accent-hover); transform: translateY(-2px); }
-        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-submit:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
 
-        /* ============ شاشة النجاح ============ */
+        /* ============================================================
+           SUCCESS SCREEN
+           ============================================================ */
         .success-box {
-            display: none; text-align: center; padding: 30px 10px;
+            display: none;
+            text-align: center;
+            padding: 30px 10px;
         }
         .success-box .check-icon {
-            font-size: 3.5rem; margin-bottom: 16px; color: var(--success);
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            color: var(--success);
         }
         .success-box h3 {
             font-family: 'Cairo', sans-serif;
@@ -461,14 +517,29 @@
         }
 
         .btn-wa {
-            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            width: 100%; padding: 16px; background: var(--whatsapp); color: white;
-            text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 1.05rem;
-            font-family: 'Cairo', sans-serif; transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px;
+            background: var(--whatsapp);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            font-family: 'Cairo', sans-serif;
+            transition: var(--transition);
         }
-        .btn-wa:hover { background: #20BA56; transform: translateY(-2px); }
+        .btn-wa:hover {
+            background: #20BA56;
+            transform: translateY(-2px);
+        }
 
-        /* ============ FOOTER ============ */
+        /* ============================================================
+           FOOTER
+           ============================================================ */
         .footer-note {
             text-align: center;
             margin-top: 32px;
@@ -477,7 +548,9 @@
             opacity: 0.7;
         }
 
-        /* ============ RESPONSIVE ============ */
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
         @media (max-width: 500px) {
             .hero h1 { font-size: 1.5rem; }
             .hero p { font-size: 0.95rem; }
@@ -490,7 +563,13 @@
             .benefit-content h3 { font-size: 0.95rem; }
             .benefit-content p { font-size: 0.8rem; }
             .steps-container { grid-template-columns: 1fr; gap: 6px; }
-            .step-item { display: flex; align-items: center; gap: 10px; text-align: right; padding: 10px 14px; }
+            .step-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-align: right;
+                padding: 10px 14px;
+            }
             [dir="ltr"] .step-item { text-align: left; }
             .step-num { margin-bottom: 0; flex-shrink: 0; }
         }
@@ -500,7 +579,9 @@
 
     <div class="container">
 
-        <!-- HEADER -->
+        <!-- ============================================================
+             HEADER
+             ============================================================ -->
         <div class="header">
             <div class="logo">
                 <i data-lucide="target"></i>
@@ -516,7 +597,9 @@
             </a>
         </div>
 
-        <!-- HERO -->
+        <!-- ============================================================
+             HERO
+             ============================================================ -->
         <div class="hero">
             <h1>
                 <span data-ar="حاس روحك حاصل ومش عارف من وين تبدأ؟" data-en="Feeling stuck and don't know where to start?">
@@ -533,7 +616,9 @@
             </div>
         </div>
 
-        <!-- BENEFITS -->
+        <!-- ============================================================
+             BENEFITS
+             ============================================================ -->
         <div class="benefits">
             <div class="section-title">
                 <span data-ar="وش راح تستفاد من المكالمة؟" data-en="What will you gain from the call?">وش راح تستفاد من المكالمة؟</span>
@@ -588,7 +673,9 @@
             </div>
         </div>
 
-        <!-- WHO AM I -->
+        <!-- ============================================================
+             WHO AM I
+             ============================================================ -->
         <div class="who-am-i">
             <div class="section-title">
                 <span data-ar="من أنا؟" data-en="Who am I?">من أنا؟</span>
@@ -612,7 +699,9 @@
             </p>
         </div>
 
-        <!-- WHAT YOU'LL GET -->
+        <!-- ============================================================
+             WHAT YOU'LL GET
+             ============================================================ -->
         <div class="what-you-get">
             <div class="section-title">
                 <span data-ar="ماذا ستخرج به من المكالمة؟" data-en="What will you walk away with?">ماذا ستخرج به من المكالمة؟</span>
@@ -643,7 +732,9 @@
             </div>
         </div>
 
-        <!-- CTA BUTTON -->
+        <!-- ============================================================
+             CTA BUTTON
+             ============================================================ -->
         <div class="cta-wrapper">
             <a href="#booking" class="btn-cta">
                 <i data-lucide="calendar-check"></i>
@@ -651,7 +742,9 @@
             </a>
         </div>
 
-        <!-- FAQ -->
+        <!-- ============================================================
+             FAQ
+             ============================================================ -->
         <div class="faq-section">
             <div class="section-title">
                 <span data-ar="الأسئلة الشائعة" data-en="Frequently Asked Questions">الأسئلة الشائعة</span>
@@ -702,7 +795,9 @@
             </div>
         </div>
 
-        <!-- BOOKING FORM -->
+        <!-- ============================================================
+             BOOKING FORM
+             ============================================================ -->
         <div class="card" id="booking">
 
             <div id="formContainer">
@@ -759,7 +854,7 @@
                 </form>
             </div>
 
-            <!-- شاشة النجاح -->
+            <!-- Success Screen -->
             <div id="successBox" class="success-box">
                 <div class="check-icon">✅</div>
                 <h3 data-ar="تم استلام طلبك بنجاح." data-en="Your request has been received.">تم استلام طلبك بنجاح.</h3>
@@ -781,6 +876,9 @@
         </div>
     </div>
 
+    <!-- ============================================================
+         SCRIPTS
+         ============================================================ -->
     <script>
         lucide.createIcons();
 
@@ -834,7 +932,7 @@
             });
         });
 
-        // ============ حفظ بيانات النموذج مؤقتاً ============
+        // ============ PERSIST FORM DATA ============
         const formFields = ['name', 'age', 'phone', 'challenge'];
         formFields.forEach(id => {
             const el = document.getElementById(id);
@@ -845,7 +943,7 @@
             });
         });
 
-        // ============ إرسال النموذج ============
+        // ============ FORM SUBMIT ============
         async function handleFormSubmit(event) {
             event.preventDefault();
 
